@@ -1,5 +1,5 @@
 (function(){
-  const VERSION = 'v3.2.0';
+  const VERSION = 'v3.2.1';
   const TXN_COLUMNS = ['TxnID','SourceYear','SourceRow','TxnDate','Season','GameID','Game','AssetType','Category','TransactionType','Description','AllocationType','TotalAmount','Dennis','Joel','Kyle','Seth','Dennis_x2','DennisSeat1','JoelSeat','KyleSeat','SethSeat','DennisSeat2','NeedsReview','ReviewReason','Notes','MoneyType','PayoutStatus'];
 
   // Static reference facts about the team/season. Not financial data, so it
@@ -306,9 +306,26 @@
     if(moneyTypeGroup(t)==='costs') return round2(-Math.abs(rowTotal(t)));
     return 0;
   }
+  // Some older/manual cost rows store the member-level expense allocation
+  // directly as negative values in Dennis/Joel/Kyle/Seth/Dennis_x2. For those
+  // rows, rawPersonCredits() already carries the complete negative allocation.
+  // Re-splitting TotalAmount as well would charge every member twice. Detect
+  // a complete explicit negative allocation (allowing a few cents of legacy
+  // rounding drift) and use the workbook's member columns as the source of truth.
+  function hasExplicitNegativeCostAllocation(t){
+    if(moneyTypeGroup(t)!=='costs' || rowTotal(t)>=0) return false;
+    const allocated=['Dennis','Joel','Kyle','Seth','Dennis_x2'].reduce((sum,key)=>{
+      const value=Number(t[key]||0);
+      return sum + (value<0 ? value : 0);
+    },0);
+    return allocated<0 && Math.abs(Math.abs(allocated)-Math.abs(rowTotal(t)))<=0.05;
+  }
   function expenseShareByPerson(t,name){
     const total=rowCostImpact(t);
     if(total>=0) return 0;
+    // The row already contains the full negative member allocation. Count it
+    // only once via rawPersonCredits(); do not derive a second allocation.
+    if(hasExplicitNegativeCostAllocation(t)) return 0;
     const alloc=String(t.AllocationType||'').toLowerCase();
     const season=Number(t.Season||t.SourceYear||activeSeason());
     if(alloc.includes('seat') || alloc.includes('member split')){
