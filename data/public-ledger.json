@@ -1,10 +1,10 @@
 {
   "meta": {
     "format": "HTCC_PUBLIC_LEDGER_SNAPSHOT_V3",
-    "publishedAt": "2026-11-29T13:40:21.987Z",
-    "rowCount": 82,
-    "latestTxn": "TXN-20261027120133",
-    "latestDate": "2026-11-10",
+    "publishedAt": "2026-11-29T13:52:35.880Z",
+    "rowCount": 83,
+    "latestTxn": "TXN-20261027120134",
+    "latestDate": "2026-11-23",
     "notice": "Read-only member dashboard snapshot. Public if hosted on public GitHub Pages."
   },
   "columns": [
@@ -2497,6 +2497,36 @@
       "Notes": "Entered from Hoosier Ticket Command Center web app",
       "MoneyType": "TicketSale",
       "PayoutStatus": ""
+    },
+    {
+      "TxnID": "TXN-20261027120134",
+      "SourceYear": 2026,
+      "SourceRow": "",
+      "TxnDate": "2026-11-23",
+      "Season": 2026,
+      "GameID": "2026-08",
+      "Game": "IU vs Purdue",
+      "AssetType": "Game Ticket",
+      "Category": "Ticket Purchase",
+      "TransactionType": "Ticket Purchase",
+      "Description": "Ticket Purchase",
+      "AllocationType": "Dennis Joel Kyle Split",
+      "TotalAmount": -327,
+      "Dennis": -109,
+      "Joel": -109,
+      "Kyle": -109,
+      "Seth": 0,
+      "Dennis_x2": 0,
+      "DennisSeat1": 0,
+      "JoelSeat": 0,
+      "KyleSeat": 0,
+      "SethSeat": 0,
+      "DennisSeat2": 0,
+      "NeedsReview": "No",
+      "ReviewReason": "",
+      "Notes": "Entered from Hoosier Ticket Command Center web app",
+      "MoneyType": "TicketCost",
+      "PayoutStatus": "Received"
     }
   ]
 }
