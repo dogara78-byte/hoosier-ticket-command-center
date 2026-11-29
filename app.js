@@ -1,5 +1,5 @@
 (function(){
-  const VERSION = 'v3.2.1';
+  const VERSION = 'v3.2.2';
   const TXN_COLUMNS = ['TxnID','SourceYear','SourceRow','TxnDate','Season','GameID','Game','AssetType','Category','TransactionType','Description','AllocationType','TotalAmount','Dennis','Joel','Kyle','Seth','Dennis_x2','DennisSeat1','JoelSeat','KyleSeat','SethSeat','DennisSeat2','NeedsReview','ReviewReason','Notes','MoneyType','PayoutStatus'];
 
   // Static reference facts about the team/season. Not financial data, so it
