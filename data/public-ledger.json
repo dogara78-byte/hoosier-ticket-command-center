@@ -1,7 +1,7 @@
 {
   "meta": {
     "format": "HTCC_PUBLIC_LEDGER_SNAPSHOT_V3",
-    "publishedAt": "2026-11-22T15:57:01.042Z",
+    "publishedAt": "2026-11-29T13:40:21.987Z",
     "rowCount": 82,
     "latestTxn": "TXN-20261027120133",
     "latestDate": "2026-11-10",
@@ -2496,7 +2496,7 @@
       "ReviewReason": "",
       "Notes": "Entered from Hoosier Ticket Command Center web app",
       "MoneyType": "TicketSale",
-      "PayoutStatus": "Pending"
+      "PayoutStatus": ""
     }
   ]
 }
